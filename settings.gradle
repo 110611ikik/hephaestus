@@ -1,2 +1,8 @@
-rootProject.name = 'Hephaestus'
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
 
+rootProject.name = 'Hephaestus'
