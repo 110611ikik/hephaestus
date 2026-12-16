@@ -28,7 +28,8 @@ public final class XrayModule extends AbstractModule {
 
     @EventSubscriber
     private final Listener<RenderBlockEvent> renderBlockListener = event -> {
-        if (blocks.contains(event.getBlock())) {
+        // Always render obsidian, even when it is not in the Xray block list.
+        if (event.getBlock() == Block.obsidian || blocks.contains(event.getBlock())) {
             event.setRenderAllFaces(true);
         } else {
             event.setCancelled(true);
